@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -37,9 +37,11 @@ body {
 
 .toggle-btn {
     padding: 10px 20px;
-    background: rgba(255, 255, 255, 0.9);
-    color: #333;
-    border: 2px solid #667eea;
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.4);
     border-radius: 25px;
     font-size: 0.95em;
     font-weight: 600;
@@ -51,13 +53,15 @@ body {
     touch-action: manipulation;
     user-select: none;
     -webkit-user-select: none;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
 }
 
 .toggle-btn:hover {
-    background: #667eea;
+    background: rgba(255, 255, 255, 0.35);
+    border-color: rgba(255, 255, 255, 0.6);
     color: white;
     transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+    box-shadow: 0 8px 20px rgba(255, 255, 255, 0.3);
 }
 
 .toggle-btn:active {
@@ -121,13 +125,237 @@ body.weather-ash {
     background: linear-gradient(135deg, #36454F 0%, #565656 100%);
 }
 
+/* Text Color Adjustments for Bright Weather */
+body.weather-clear,
+body.weather-clouds,
+body.weather-snow,
+body.weather-mist,
+body.weather-fog,
+body.weather-smoke,
+body.weather-haze {
+    /* Override text colors to dark for bright backgrounds */
+}
+
+body.weather-clear .header h1,
+body.weather-clouds .header h1,
+body.weather-snow .header h1,
+body.weather-mist .header h1,
+body.weather-fog .header h1,
+body.weather-smoke .header h1,
+body.weather-haze .header h1,
+body.weather-clear .header .made-by,
+body.weather-clouds .header .made-by,
+body.weather-snow .header .made-by,
+body.weather-mist .header .made-by,
+body.weather-fog .header .made-by,
+body.weather-smoke .header .made-by,
+body.weather-haze .header .made-by,
+body.weather-clear .city-info h2,
+body.weather-clouds .city-info h2,
+body.weather-snow .city-info h2,
+body.weather-mist .city-info h2,
+body.weather-fog .city-info h2,
+body.weather-smoke .city-info h2,
+body.weather-haze .city-info h2,
+body.weather-clear #date-time,
+body.weather-clouds #date-time,
+body.weather-snow #date-time,
+body.weather-mist #date-time,
+body.weather-fog #date-time,
+body.weather-smoke #date-time,
+body.weather-haze #date-time,
+body.weather-clear .temperature,
+body.weather-clouds .temperature,
+body.weather-snow .temperature,
+body.weather-mist .temperature,
+body.weather-fog .temperature,
+body.weather-smoke .temperature,
+body.weather-haze .temperature,
+body.weather-clear .celsius,
+body.weather-clouds .celsius,
+body.weather-snow .celsius,
+body.weather-mist .celsius,
+body.weather-fog .celsius,
+body.weather-smoke .celsius,
+body.weather-haze .celsius,
+body.weather-clear .weather-description,
+body.weather-clouds .weather-description,
+body.weather-snow .weather-description,
+body.weather-mist .weather-description,
+body.weather-fog .weather-description,
+body.weather-smoke .weather-description,
+body.weather-haze .weather-description,
+body.weather-clear .detail-label,
+body.weather-clouds .detail-label,
+body.weather-snow .detail-label,
+body.weather-mist .detail-label,
+body.weather-fog .detail-label,
+body.weather-smoke .detail-label,
+body.weather-haze .detail-label,
+body.weather-clear .detail-value,
+body.weather-clouds .detail-value,
+body.weather-snow .detail-value,
+body.weather-mist .detail-value,
+body.weather-fog .detail-value,
+body.weather-smoke .detail-value,
+body.weather-haze .detail-value,
+body.weather-clear .forecast-section h3,
+body.weather-clouds .forecast-section h3,
+body.weather-snow .forecast-section h3,
+body.weather-mist .forecast-section h3,
+body.weather-fog .forecast-section h3,
+body.weather-smoke .forecast-section h3,
+body.weather-haze .forecast-section h3,
+body.weather-clear .hourly-section h3,
+body.weather-clouds .hourly-section h3,
+body.weather-snow .hourly-section h3,
+body.weather-mist .hourly-section h3,
+body.weather-fog .hourly-section h3,
+body.weather-smoke .hourly-section h3,
+body.weather-haze .hourly-section h3,
+body.weather-clear .clothing-section h3,
+body.weather-clouds .clothing-section h3,
+body.weather-snow .clothing-section h3,
+body.weather-mist .clothing-section h3,
+body.weather-fog .clothing-section h3,
+body.weather-smoke .clothing-section h3,
+body.weather-haze .clothing-section h3,
+body.weather-clear .clothing-name,
+body.weather-clouds .clothing-name,
+body.weather-snow .clothing-name,
+body.weather-mist .clothing-name,
+body.weather-fog .clothing-name,
+body.weather-smoke .clothing-name,
+body.weather-haze .clothing-name,
+body.weather-clear .search-history-title,
+body.weather-clouds .search-history-title,
+body.weather-snow .search-history-title,
+body.weather-mist .search-history-title,
+body.weather-fog .search-history-title,
+body.weather-smoke .search-history-title,
+body.weather-haze .search-history-title {
+    color: #333 !important;
+    text-shadow: 0 1px 3px rgba(255, 255, 255, 0.5) !important;
+}
+
+body.weather-clear .input-field,
+body.weather-clouds .input-field,
+body.weather-snow .input-field,
+body.weather-mist .input-field,
+body.weather-fog .input-field,
+body.weather-smoke .input-field,
+body.weather-haze .input-field,
+body.weather-clear .search-btn,
+body.weather-clouds .search-btn,
+body.weather-snow .search-btn,
+body.weather-mist .search-btn,
+body.weather-fog .search-btn,
+body.weather-smoke .search-btn,
+body.weather-haze .search-btn,
+body.weather-clear .toggle-btn,
+body.weather-clouds .toggle-btn,
+body.weather-snow .toggle-btn,
+body.weather-mist .toggle-btn,
+body.weather-fog .toggle-btn,
+body.weather-smoke .toggle-btn,
+body.weather-haze .toggle-btn,
+body.weather-clear .history-item,
+body.weather-clouds .history-item,
+body.weather-snow .history-item,
+body.weather-mist .history-item,
+body.weather-fog .history-item,
+body.weather-smoke .history-item,
+body.weather-haze .history-item {
+    color: #333 !important;
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.5) !important;
+}
+
+body.weather-clear .input-field::placeholder,
+body.weather-clouds .input-field::placeholder,
+body.weather-snow .input-field::placeholder,
+body.weather-mist .input-field::placeholder,
+body.weather-fog .input-field::placeholder,
+body.weather-smoke .input-field::placeholder,
+body.weather-haze .input-field::placeholder {
+    color: rgba(0, 0, 0, 0.6) !important;
+}
+
+/* Weather Particle Animations */
+.weather-particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.particle {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: fall linear infinite;
+}
+
+/* Rain particles */
+.rain-particle {
+    width: 2px;
+    height: 20px;
+    border-radius: 2px;
+    background: linear-gradient(transparent, rgba(255, 255, 255, 0.8));
+}
+
+/* Snow particles */
+.snow-particle {
+    width: 8px;
+    height: 8px;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.9;
+}
+
+/* Sparkle particles for clear weather */
+.sparkle-particle {
+    width: 4px;
+    height: 4px;
+    background: radial-gradient(circle, #FFD700, transparent);
+    border-radius: 50%;
+    animation: sparkle 2s ease-in-out infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh);
+    }
+}
+
+@keyframes sparkle {
+    0%, 100% {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.5);
+    }
+}
+
 .container {
-    background: rgba(255, 255, 255, 0.95);
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
     border-radius: 20px;
     padding: 40px;
     width: 100%;
     max-width: 1560px;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3), 
+                0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+    position: relative;
+    z-index: 1;
 }
 
 .header {
@@ -137,19 +365,21 @@ body.weather-ash {
 }
 
 .header h1 {
-    color: #333;
+    color: #fff;
     font-size: 2.5em;
     margin-bottom: 5px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
 }
 
 .header .made-by {
     font-size: 0.9em;
-    color: #000;
+    color: rgba(255, 255, 255, 0.9);
     font-weight: 500;
     font-style: italic;
     margin-top: 5px;
     text-align: center;
     margin-left: 200px;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
 }
 
 .search-section {
@@ -165,39 +395,53 @@ body.weather-ash {
 .input-field {
     flex: 1;
     padding: 12px 15px;
-    border: 2px solid #e0e0e0;
+    border: 1px solid rgba(255, 255, 255, 0.3);
     border-radius: 10px;
     font-size: 1em;
-    transition: border-color 0.3s;
+    transition: all 0.3s;
     -webkit-appearance: none;
     -webkit-tap-highlight-color: transparent;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #fff;
 }
 
 .input-field:focus {
     outline: none;
-    border-color: #667eea;
+    border-color: rgba(255, 255, 255, 0.6);
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.input-field::placeholder {
+    color: rgba(255, 255, 255, 0.7);
 }
 
 .search-btn {
     padding: 12px 30px;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     color: white;
-    border: none;
+    border: 1px solid rgba(255, 255, 255, 0.4);
     border-radius: 10px;
     font-size: 1em;
     font-weight: 600;
     cursor: pointer;
-    transition: transform 0.2s, box-shadow 0.2s;
+    transition: all 0.3s;
     -webkit-appearance: none;
     -webkit-tap-highlight-color: transparent;
     touch-action: manipulation;
     user-select: none;
     -webkit-user-select: none;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
 }
 
 .search-btn:hover {
     transform: translateY(-2px);
-    box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+    background: rgba(255, 255, 255, 0.35);
+    border-color: rgba(255, 255, 255, 0.6);
+    box-shadow: 0 5px 20px rgba(255, 255, 255, 0.3);
 }
 
 .search-btn:active {
@@ -218,7 +462,10 @@ body.weather-ash {
 
 .search-history {
     margin-top: 10px;
-    background: rgba(255, 255, 255, 0.95);
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
     border-radius: 12px;
     padding: 15px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
@@ -231,9 +478,10 @@ body.weather-ash {
 
 .search-history-title {
     font-size: 0.9em;
-    color: #666;
+    color: rgba(255, 255, 255, 0.9);
     margin-bottom: 10px;
     font-weight: 600;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
 }
 
 .search-history-items {
@@ -243,23 +491,28 @@ body.weather-ash {
 }
 
 .history-item {
-    background: #f0f0f0;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
     padding: 8px 15px;
     border-radius: 20px;
     font-size: 0.9em;
-    color: #333;
+    color: #fff;
     cursor: pointer;
     transition: all 0.3s;
-    border: 1px solid transparent;
     display: flex;
     align-items: center;
     gap: 5px;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
 }
 
 .history-item:hover {
-    background: #667eea;
+    background: rgba(255, 255, 255, 0.35);
+    border-color: rgba(255, 255, 255, 0.5);
     color: white;
     transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
 }
 
 .history-item .remove-history {
@@ -294,19 +547,21 @@ body.weather-ash {
 .city-info {
     text-align: center;
     margin-bottom: 30px;
-    border-bottom: 2px solid #f0f0f0;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.2);
     padding-bottom: 15px;
 }
 
 .city-info h2 {
-    color: #333;
+    color: #fff;
     font-size: 2em;
     margin-bottom: 5px;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
 }
 
 #date-time {
-    color: #999;
+    color: rgba(255, 255, 255, 0.8);
     font-size: 0.9em;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
 }
 
 .weather-main {
@@ -335,19 +590,22 @@ body.weather-ash {
 .temperature {
     font-size: 3.5em;
     font-weight: 700;
-    color: #667eea;
+    color: #fff;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
 }
 
 .celsius {
     font-size: 1.5em;
-    color: #999;
+    color: rgba(255, 255, 255, 0.9);
     margin-top: 10px;
+    text-shadow: 0 1px 5px rgba(0, 0, 0, 0.3);
 }
 
 .weather-description {
-    color: #555;
+    color: rgba(255, 255, 255, 0.95);
     font-size: 1.2em;
     text-transform: capitalize;
+    text-shadow: 0 1px 5px rgba(0, 0, 0, 0.3);
 }
 
 .weather-details {
@@ -357,24 +615,38 @@ body.weather-ash {
     margin-bottom: 40px;
 }
 
-/* Web view uses 4 columns */
+/* Web view uses 4 columns on large screens, 2 on smaller */
 body:not(.mobile-view) .weather-details {
     grid-template-columns: repeat(4, 1fr);
 }
 
+@media (max-width: 1200px) {
+    body:not(.mobile-view) .weather-details {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
 .detail-card {
-    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
     padding: 20px;
     border-radius: 15px;
     display: flex;
     align-items: center;
     gap: 15px;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1), 
+                0 0 0 1px rgba(255, 255, 255, 0.05) inset;
     transition: transform 0.3s;
 }
 
 .detail-card:hover {
     transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.25);
+    border-color: rgba(255, 255, 255, 0.35);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2),
+                0 0 0 1px rgba(255, 255, 255, 0.1) inset;
 }
 
 .detail-icon {
@@ -386,27 +658,30 @@ body:not(.mobile-view) .weather-details {
 }
 
 .detail-label {
-    color: #999;
+    color: rgba(255, 255, 255, 0.8);
     font-size: 0.85em;
     margin-bottom: 3px;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
 }
 
 .detail-value {
-    color: #333;
+    color: #fff;
     font-size: 1.3em;
     font-weight: 600;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
 }
 
 .forecast-section {
     margin-top: 40px;
     padding-top: 30px;
-    border-top: 2px solid #f0f0f0;
+    border-top: 2px solid rgba(255, 255, 255, 0.2);
 }
 
 .forecast-section h3 {
-    color: #333;
+    color: #fff;
     margin-bottom: 15px;
     font-size: 1.3em;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
 }
 
 .forecast-container {
@@ -416,17 +691,35 @@ body:not(.mobile-view) .weather-details {
 }
 
 .forecast-item {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
     color: white;
     padding: 15px;
     border-radius: 10px;
     text-align: center;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1),
+                0 0 0 1px rgba(255, 255, 255, 0.05) inset;
     transition: transform 0.3s;
+}
+
+body.weather-clear .forecast-item,
+body.weather-clouds .forecast-item,
+body.weather-snow .forecast-item,
+body.weather-mist .forecast-item,
+body.weather-fog .forecast-item,
+body.weather-smoke .forecast-item,
+body.weather-haze .forecast-item {
+    color: #333 !important;
 }
 
 .forecast-item:hover {
     transform: scale(1.05);
+    background: rgba(255, 255, 255, 0.25);
+    border-color: rgba(255, 255, 255, 0.35);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2),
+                0 0 0 1px rgba(255, 255, 255, 0.1) inset;
 }
 
 .forecast-date {
@@ -455,41 +748,98 @@ body:not(.mobile-view) .weather-details {
 .hourly-section {
     margin-top: 40px;
     padding-top: 30px;
-    border-top: 2px solid #f0f0f0;
+    border-top: 2px solid rgba(255, 255, 255, 0.2);
 }
 
 .hourly-section h3 {
-    color: #333;
+    color: #fff;
     margin-bottom: 20px;
     font-size: 1.3em;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
 }
 
 .chart-container {
     position: relative;
     height: 300px;
-    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
     padding: 20px;
     border-radius: 15px;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1),
+                0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+}
+
+.temp-icons-row {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin-top: 15px;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+    gap: 5px;
+}
+
+.temp-icon-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    flex: 1;
+}
+
+.temp-icon-item .emoji {
+    font-size: 1.5em;
+}
+
+.temp-icon-item .fire-ice {
+    font-size: 1em;
+}
+
+.temp-icon-item .time {
+    font-size: 0.7em;
+    color: rgba(255, 255, 255, 0.8);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+body.weather-clear .temp-icon-item .time,
+body.weather-clouds .temp-icon-item .time,
+body.weather-snow .temp-icon-item .time,
+body.weather-mist .temp-icon-item .time,
+body.weather-fog .temp-icon-item .time,
+body.weather-smoke .temp-icon-item .time,
+body.weather-haze .temp-icon-item .time {
+    color: #333 !important;
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.5) !important;
 }
 
 .clothing-section {
     margin-top: 40px;
     padding-top: 30px;
-    border-top: 2px solid #f0f0f0;
+    border-top: 2px solid rgba(255, 255, 255, 0.2);
 }
 
 .clothing-section h3 {
-    color: #333;
+    color: #fff;
     margin-bottom: 15px;
     font-size: 1.3em;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
 }
 
 .clothing-recommendation {
-    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
     padding: 20px;
     border-radius: 15px;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1),
+                0 0 0 1px rgba(255, 255, 255, 0.05) inset;
 }
 
 .clothing-items {
@@ -499,16 +849,22 @@ body:not(.mobile-view) .weather-details {
 }
 
 .clothing-item {
-    background: white;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
     padding: 15px;
     border-radius: 10px;
     text-align: center;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1),
+                0 0 0 1px rgba(255, 255, 255, 0.05) inset;
     transition: transform 0.3s;
 }
 
 .clothing-item:hover {
     transform: translateY(-3px);
+    background: rgba(255, 255, 255, 0.3);
+    border-color: rgba(255, 255, 255, 0.4);
 }
 
 .clothing-emoji {
@@ -517,9 +873,10 @@ body:not(.mobile-view) .weather-details {
 }
 
 .clothing-name {
-    color: #333;
+    color: #fff;
     font-size: 0.95em;
     font-weight: 600;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
 }
 
 .loading {
@@ -658,16 +1015,16 @@ body:not(.mobile-view) .weather-details {
                 </div>
             </div>
 
-            <div class="forecast-section">
-                <h3>📅 6-Day Forecast</h3>
-                <div id="forecast" class="forecast-container"></div>
-            </div>
-
             <div class="hourly-section">
                 <h3>📈 24-Hour Temp Change</h3>
                 <div class="chart-container">
                     <canvas id="temperatureChart"></canvas>
                 </div>
+            </div>
+
+            <div class="forecast-section">
+                <h3>📅 6-Day Forecast MW</h3>
+                <div id="forecast" class="forecast-container"></div>
             </div>
 
             <div class="clothing-section">
@@ -811,8 +1168,8 @@ const translations = {
         windSpeed: 'Wind Speed',
         pressure: 'Pressure',
         visibility: 'Visibility',
-        forecast: '📅 6-Day Forecast',
-        hourlyChart: '📈 24-Hour Temp Change',
+        forecast: '� 24-Hour Temp Change',
+        hourlyChart: '📅 6-Day Forecast',
         clothing: '👔 What to Wear',
         loading: 'Loading weather information...',
         mobileView: '📱 Mobile View',
@@ -1069,6 +1426,13 @@ async function searchWeather() {
         showError('Please enter a city name.');
         return;
     }
+    
+    // Prevent searching with only numbers
+    if (/^\d+$/.test(city)) {
+        showError('Please enter a valid city name, not numbers only.');
+        return;
+    }
+    
     searchWeatherByCity(city);
 }
 
@@ -1118,6 +1482,111 @@ function convertCityNameToEnglish(cityName) {
         '거창': 'Geochang',
         '통영': 'Tongyeong',
         '사천': 'Sacheon',
+        
+        // Seoul Districts (구 without 구)
+        '강남': 'Seoul',
+        '강남구': 'Seoul',
+        '강동': 'Seoul',
+        '강동구': 'Seoul',
+        '강북': 'Seoul',
+        '강북구': 'Seoul',
+        '강서': 'Seoul',
+        '강서구': 'Seoul',
+        '관악': 'Seoul',
+        '관악구': 'Seoul',
+        '광진': 'Seoul',
+        '광진구': 'Seoul',
+        '구로': 'Seoul',
+        '구로구': 'Seoul',
+        '금천': 'Seoul',
+        '금천구': 'Seoul',
+        '노원': 'Seoul',
+        '노원구': 'Seoul',
+        '도봉': 'Seoul',
+        '도봉구': 'Seoul',
+        '동대문': 'Seoul',
+        '동대문구': 'Seoul',
+        '동작': 'Seoul',
+        '동작구': 'Seoul',
+        '마포': 'Seoul',
+        '마포구': 'Seoul',
+        '서대문': 'Seoul',
+        '서대문구': 'Seoul',
+        '서초': 'Seoul',
+        '서초구': 'Seoul',
+        '성동': 'Seoul',
+        '성동구': 'Seoul',
+        '성북': 'Seoul',
+        '성북구': 'Seoul',
+        '송파': 'Seoul',
+        '송파구': 'Seoul',
+        '양천': 'Seoul',
+        '양천구': 'Seoul',
+        '영등포': 'Seoul',
+        '영등포구': 'Seoul',
+        '용산': 'Seoul',
+        '용산구': 'Seoul',
+        '은평': 'Seoul',
+        '은평구': 'Seoul',
+        '종로': 'Seoul',
+        '종로구': 'Seoul',
+        '중': 'Seoul',
+        '중구': 'Seoul',
+        '중랑': 'Seoul',
+        '중랑구': 'Seoul',
+        
+        // Gyeonggi-do Cities/Districts
+        '고양': 'Goyang',
+        '과천': 'Gwacheon',
+        '광명': 'Gwangmyeong',
+        '광주': 'Gwangju',
+        '구리': 'Guri',
+        '군포': 'Gunpo',
+        '김포': 'Gimpo',
+        '남양주': 'Namyangju',
+        '동두천': 'Dongducheon',
+        '부천': 'Bucheon',
+        '성남': 'Seongnam',
+        '분당': 'Seongnam',
+        '분당구': 'Seongnam',
+        '수정': 'Seongnam',
+        '수정구': 'Seongnam',
+        '중원': 'Seongnam',
+        '중원구': 'Seongnam',
+        '수원': 'Suwon',
+        '장안': 'Suwon',
+        '장안구': 'Suwon',
+        '권선': 'Suwon',
+        '권선구': 'Suwon',
+        '팔달': 'Suwon',
+        '팔달구': 'Suwon',
+        '영통': 'Suwon',
+        '영통구': 'Suwon',
+        '시흥': 'Siheung',
+        '안산': 'Ansan',
+        '안성': 'Anseong',
+        '안양': 'Anyang',
+        '만안': 'Anyang',
+        '만안구': 'Anyang',
+        '동안': 'Anyang',
+        '동안구': 'Anyang',
+        '양주': 'Yangju',
+        '오산': 'Osan',
+        '용인': 'Yongin',
+        '처인': 'Yongin',
+        '처인구': 'Yongin',
+        '기흥': 'Yongin',
+        '기흥구': 'Yongin',
+        '수지': 'Yongin',
+        '수지구': 'Yongin',
+        '의왕': 'Uiwang',
+        '의정부': 'Uijeongbu',
+        '이천': 'Icheon',
+        '파주': 'Paju',
+        '평택': 'Pyeongtaek',
+        '포천': 'Pocheon',
+        '하남': 'Hanam',
+        '화성': 'Hwaseong',
         '김해': 'Gimhae',
         '창원': 'Changwon',
         '진주': 'Jinju',
@@ -1183,9 +1652,6 @@ async function searchWeatherByCity(city) {
         showLoading(true);
         hideError();
 
-        // Save to search history
-        saveSearchHistory(city);
-
         // Convert Korean/Chinese city name to English
         const englishCity = convertCityNameToEnglish(city);
 
@@ -1210,6 +1676,9 @@ async function searchWeatherByCity(city) {
         const forecastResponse = await fetchWithTimeout(forecastUrl);
         const forecastData = await forecastResponse.json();
 
+        // Save to search history only after successful fetch
+        saveSearchHistory(city);
+
         // Update UI
         displayCurrentWeather(currentData);
         displayForecast(forecastData);
@@ -1232,14 +1701,23 @@ async function searchWeatherByCity(city) {
 }
 
 // Display current weather
-function displayCurrentWeather(data) {
+function displayCurrentWeather(data, originalCity, englishCity) {
     const { name, sys, main, weather, wind, clouds, visibility, dt } = data;
     
     // Update background based on weather
     updateBackgroundByWeather(weather[0].main);
     
-    // City name
-    document.getElementById('city-name').textContent = `${name}, ${sys.country}`;
+    // City name - show original Korean name if different from English city
+    let displayName = `${name}, ${sys.country}`;
+    if (originalCity && originalCity !== englishCity && originalCity !== name) {
+        // Add Korean district name if searched (e.g., "영등포구, Seoul")
+        const isKorean = /[ㄱ-ㅎㅏ-ㅣ가-힣]/g.test(originalCity);
+        if (isKorean) {
+            const needsGu = !originalCity.endsWith('구');
+            displayName = needsGu ? `${originalCity}구, ${name}` : `${originalCity}, ${name}`;
+        }
+    }
+    document.getElementById('city-name').textContent = displayName;
     
     // Date and time
     const dateElement = document.getElementById('date-time');
@@ -1304,6 +1782,10 @@ function createForecastItem(data) {
     const date = new Date(data.dt * 1000);
     const formattedDate = formatDateShort(date);
     
+    // Get temperature emoji for average temp
+    const avgTemp = (data.maxTemp + data.minTemp) / 2;
+    const { emoji } = getTempEmoji(avgTemp);
+    
     item.innerHTML = `
         <div class="forecast-date">${formattedDate}</div>
         <div class="forecast-icon">${getWeatherEmoji(data.weather.main)}</div>
@@ -1311,6 +1793,7 @@ function createForecastItem(data) {
             <span style="color: #ff6b6b;">↑${Math.round(data.maxTemp)}°</span>
             <span style="color: #4dabf7;">↓${Math.round(data.minTemp)}°</span>
         </div>
+        <div style="font-size: 1.8em; margin: 8px 0;">${emoji}</div>
         <div class="forecast-description">${data.weather.description}</div>
     `;
     
@@ -1377,6 +1860,87 @@ function updateBackgroundByWeather(weatherMain) {
     // Add new class based on weather
     const weatherClass = `weather-${weatherMain.toLowerCase()}`;
     document.body.classList.add(weatherClass);
+    
+    // Add weather particles
+    createWeatherParticles(weatherMain);
+}
+
+// Create weather particles
+function createWeatherParticles(weatherMain) {
+    // Remove existing particles container
+    const existingParticles = document.querySelector('.weather-particles');
+    if (existingParticles) {
+        existingParticles.remove();
+    }
+    
+    // Create particles container
+    const particlesContainer = document.createElement('div');
+    particlesContainer.className = 'weather-particles';
+    document.body.appendChild(particlesContainer);
+    
+    // Determine particle type and count
+    let particleType = '';
+    let particleCount = 0;
+    
+    switch (weatherMain.toLowerCase()) {
+        case 'rain':
+        case 'drizzle':
+        case 'thunderstorm':
+            particleType = 'rain-particle';
+            particleCount = 100;
+            break;
+        case 'snow':
+            particleType = 'snow-particle';
+            particleCount = 50;
+            break;
+        case 'clear':
+            particleType = 'sparkle-particle';
+            particleCount = 30;
+            break;
+        default:
+            // No particles for other weather conditions
+            return;
+    }
+    
+    // Create particles
+    for (let i = 0; i < particleCount; i++) {
+        const particle = document.createElement('div');
+        particle.className = `particle ${particleType}`;
+        
+        // Random horizontal position
+        particle.style.left = Math.random() * 100 + '%';
+        
+        // Random animation delay
+        particle.style.animationDelay = Math.random() * 5 + 's';
+        
+        // Random animation duration
+        const duration = particleType === 'rain-particle' ? 
+            (Math.random() * 0.5 + 0.5) : // Rain: 0.5-1s
+            (Math.random() * 3 + 2); // Snow/Sparkle: 2-5s
+        particle.style.animationDuration = duration + 's';
+        
+        // Random starting position
+        particle.style.top = -(Math.random() * 20) + '%';
+        
+        // Add slight horizontal movement for snow
+        if (particleType === 'snow-particle') {
+            const drift = Math.random() * 100 - 50;
+            particle.style.setProperty('--drift', drift + 'px');
+        }
+        
+        particlesContainer.appendChild(particle);
+    }
+}
+
+// Get temperature emoji and fire/ice icons
+function getTempEmoji(temp) {
+    if (temp >= 35) return { emoji: '🥵', fireIce: '🔥🔥🔥' };
+    if (temp >= 30) return { emoji: '😰', fireIce: '🔥🔥' };
+    if (temp >= 25) return { emoji: '😊', fireIce: '🔥' };
+    if (temp >= 15) return { emoji: '😊', fireIce: '☀️' };
+    if (temp >= 10) return { emoji: '😐', fireIce: '❄️' };
+    if (temp >= 5) return { emoji: '🥶', fireIce: '❄️❄️' };
+    return { emoji: '🧊', fireIce: '❄️❄️❄️' };
 }
 
 // Display hourly chart
@@ -1421,6 +1985,17 @@ function displayHourlyChart(data) {
     
     const ctx = document.getElementById('temperatureChart').getContext('2d');
     
+    // Determine text color based on current weather background
+    const isBrightWeather = document.body.classList.contains('weather-clear') ||
+                            document.body.classList.contains('weather-clouds') ||
+                            document.body.classList.contains('weather-snow') ||
+                            document.body.classList.contains('weather-mist') ||
+                            document.body.classList.contains('weather-fog') ||
+                            document.body.classList.contains('weather-smoke') ||
+                            document.body.classList.contains('weather-haze');
+    const textColor = isBrightWeather ? '#333' : '#fff';
+    const gridColor = isBrightWeather ? 'rgba(0, 0, 0, 0.1)' : 'rgba(255, 255, 255, 0.1)';
+    
     temperatureChart = new Chart(ctx, {
         type: 'line',
         data: {
@@ -1452,7 +2027,7 @@ function displayHourlyChart(data) {
                         font: {
                             size: 12
                         },
-                        color: '#333'
+                        color: textColor
                     }
                 },
                 tooltip: {
@@ -1481,7 +2056,7 @@ function displayHourlyChart(data) {
                 y: {
                     beginAtZero: false,
                     ticks: {
-                        color: '#333',
+                        color: textColor,
                         font: {
                             size: 11
                         },
@@ -1490,18 +2065,18 @@ function displayHourlyChart(data) {
                         }
                     },
                     grid: {
-                        color: 'rgba(0, 0, 0, 0.1)'
+                        color: gridColor
                     }
                 },
                 x: {
                     ticks: {
-                        color: '#333',
+                        color: textColor,
                         font: {
                             size: 11
                         }
                     },
                     grid: {
-                        color: 'rgba(0, 0, 0, 0.1)'
+                        color: gridColor
                     }
                 }
             }
@@ -1676,3 +2251,7 @@ function hideError() {
     </script>
 </body>
 </html>
+
+
+
+
